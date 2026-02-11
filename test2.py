@@ -21,7 +21,7 @@ if __name__ == '__main__':
     data_pitcher = data[data['pitcher'] == 669373]
 
     # 5. “両方”を満たす＝「鈴木が打席に入って、投手が Skenes」のデータ
-    data_both = data[(data['pitch_name'] == 'Slider')]
+    data_both = data[(data['pitch_name'] == 'Curve')]
     data_g = (data_both.groupby(['player_name','pitch_name']).agg(IP = ('game_date','size'),avg_speed = ('release_speed','mean')).reset_index()).sort_values(by = ['avg_speed'],ascending = [False]).head(20)
 
     fig, ax = plt.subplots()
